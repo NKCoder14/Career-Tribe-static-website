@@ -8,10 +8,30 @@ export default function GetStartedPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.name && formData.email) {
-      setIsSubmitted(true);
+      setIsSubmitting(true);
+
+      try {
+        const form = new FormData();
+        form.append("name", formData.name);
+        form.append("email", formData.email);
+        const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL || "";
+        if (scriptUrl) {
+          await fetch(scriptUrl, {
+            method: "POST",
+            body: form,
+          });
+        }
+      } catch (error) {
+        console.error("Error submitting form", error);
+      } finally {
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+      }
     }
   };
 
@@ -62,8 +82,10 @@ export default function GetStartedPage() {
               <div>
                 <button
                   type="submit"
-                  className="flex w-full justify-center rounded-md bg-foreground px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2">
-                  Submit
+                  disabled={isSubmitting}
+                  className="flex w-full justify-center rounded-md bg-foreground px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-foreground/90 disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
+                >
+                  {isSubmitting ? "Submitting..." : "Submit"}
                 </button>
               </div>
             </form>
