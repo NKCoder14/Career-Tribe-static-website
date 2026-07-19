@@ -38,6 +38,20 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Career Tribe",
+    images: [
+      {
+        url: "/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Career Tribe - Empowering Careers",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Career Tribe",
+    description: "Empowering careers through innovation and community.",
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
