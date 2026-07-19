@@ -28,14 +28,29 @@ export const metadata: Metadata = {
     default: "Career Tribe",
     template: "%s | Career Tribe",
   },
+  alternates: {
+    canonical: "/",
+  },
   description:
     "Career Tribe — Empowering careers through innovation and community.",
-  metadataBase: new URL("https://www.careertribe.co.in"),
+  metadataBase: new URL("https://careertribe.co.in"),
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "Career Tribe",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  keywords: [
+    "Career Tribe",
+    "career guidance",
+    "AI career roadmap",
+    "internships",
+    "students",
+  ],
+  authors: [{ name: "Career Tribe" }],
 };
 
 export default function RootLayout({
